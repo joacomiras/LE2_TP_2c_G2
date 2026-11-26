@@ -196,7 +196,7 @@ void setup() {
       t--;
       tiempo_s=t;
       if(t>10){ fondo_s="white"; txt_s="black"; }
-      else if((t<10)&&(t>5)) fondo_s="#f1c40f"; 
+      else if((t<=10)&&(t>5)) fondo_s="#f1c40f"; 
       else if ((t<=5) && (t>0)){
         if(t%2){ fondo_s="red";txt_s="black"; }
         else{ fondo_s="black";txt_s="red";}

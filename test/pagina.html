@@ -1,138 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
-
-  <meta http-equiv="refresh" content="__REFRESH__">
-
-  <title>Controlador Temporizador</title>
-
-  <style>
-
-    body {
-      background-color: lightgray;
-      text-align: center;
-      font-family: Arial, sans-serif;
-      padding-top: 30px;
+<meta charset= 'utf-8'>
+<meta http-equiv="refresh" content="__REFRESH__">
+<title> Controlador de Acceso </title>
+<style>
+  body{
+    background-color: lightgrey;
+    text-align: center;
     }
-
-    .titulo {
-      font-family: Impact;
-      font-weight: bold;
-      font-size: 36px;
-      color: #2c3e50;
-    }
-
-    .botones {
-      margin: 30px;
-    }
-
-    .boton {
-      width: 80px;
+    .titulo{
+    font-size: 36px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-align: center;
+    padding-top: 36px;
+    }      
+    button{
+      width: 110px;
       height: 40px;
-      color: black;
-      font-weight: bold;
-      border: 2px solid black;
-      border-radius: 10px;
-      margin: 5px;
-      cursor: pointer;
+      font-weight:bold;
+      border-radius: 12px  ;
+      text-align: center;
+      
     }
-
-    .diez {
-      background-color: yellow;
+    .boton1{
+    background-color:red;
     }
-
-    .treinta {
-      background-color: orange;
+    .boton2{
+    background-color: green;
     }
-
-    .unminuto {
-      background-color: green;
+    .boton3{
+    background-color: orange;
     }
-
-    .display {
-      display: inline-block;
-      padding: 30px;
-      border: 2px solid black;
-      font-size: 32px;
-      background-color: __FONDO__;
-      color: __COLOR__;
-      margin: 30px;
-      min-width: 350px;
-      border-radius: 12px;
+    .estado{
+      background-color: __FONDO_DIV__;
     }
+    </style>
+    </head>
+    <body>
+    <h1 class= "titulo"> CONTROL DE ACCESO </h1>
 
-    .estado {
-      font-size: 24px;
-      margin: 20px;
-    }
+    <p>
+        <a href= "/cerrar">
+        <button class="boton1">CERRAR</button>
+        </a>
+        <a href= "/habilitar">
+        <button class= "boton2">HABILITAR</button>
+        </a>
 
-    .control {
-      width: 180px;
-      height: 50px;
-      font-weight: bold;
-      border: 2px solid black;
-      border-radius: 10px;
-      margin: 10px;
-      cursor: pointer;
-    }
+        <a href= "/alarma">
+        <button class= "boton3">ALARMA</button>
+        </a>
 
-    .pausa {
-      background-color: #3498db;
-      color: white;
-    }
-
-    .cancelar {
-      background-color: #c0392b;
-      color: white;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <h1 class="titulo">CONTROLADOR TEMPORIZADOR</h1>
-
-  <div class="botones">
-
-    <a href="/10s">
-      <button class="boton diez">10s</button>
-    </a>
-
-    <a href="/30s">
-      <button class="boton treinta">30s</button>
-    </a>
-
-    <a href="/60s">
-      <button class="boton unminuto">1min</button>
-    </a>
-
-  </div>
-
-  <div class="display">
-    Tiempo restante: __TIEMPO__
-  </div>
-
-  <div class="estado">
-    ESTADO: <b>__ESTADO__</b>
-  </div>
-
-  <div>
-
-    <a href="/pausa">
-      <button class="control pausa">
-        __TXT_P_S__
-      </button>
-    </a>
-
-    <a href="/cancelar">
-      <button class="control cancelar">
-        CANCELAR
-      </button>
-    </a>
-
-  </div>
-
-</body>
-</html>
+      </p>
+      <div class="estado">
+        <p> ACCESO: __TXT_ACCESO__</p>
+        <p> CIERRE AUTOMATICO EN: __TIEMPO__</p>
+      </div>
+  </body>
+    <html>
