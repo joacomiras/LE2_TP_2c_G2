@@ -197,7 +197,7 @@ void setup() {
       tiempo_s=t;
       if(t>10){ fondo_s="white"; txt_s="black"; }
       else if((t<10)&&(t>5)) fondo_s="#f1c40f"; 
-      else if ((t<5) && (t>0)){
+      else if ((t<=5) && (t>0)){
         if(t%2){ fondo_s="red";txt_s="black"; }
         else{ fondo_s="black";txt_s="red";}
       }
@@ -205,12 +205,15 @@ void setup() {
       tiempo_s="TIEMPO FINALIZADO";
       refresh="";
       estado_s="ESPERANDO";
-      contar=false;}
+      txt_s="white";
+      contar=false;
+  }
       }
     }else{
       refresh="";
       tiempo_s="XXs";
       estado_s="ESPERANDO";
+      fondo_s="white";
     }
     
     
@@ -224,20 +227,20 @@ void setup() {
   });
 
   server.on("/10s", HTTP_GET, [](AsyncWebServerRequest *request) {
-    t=10;
+    t=10+1;
     contar=true;
     request->redirect("/"); //lo mando a la ruta (/)
   });
   
   server.on("/30s", HTTP_GET, [](AsyncWebServerRequest *request) {
-    t=30;
+    t=30+1;
     contar=true;
     request->redirect("/"); //lo mando a la ruta (/)
   });
   
   server.on("/60s", HTTP_GET, [](AsyncWebServerRequest *request) {
     contar=true;
-    t=60;
+    t=60+1;
     request->redirect("/"); //lo mando a la ruta (/)
   });
 
