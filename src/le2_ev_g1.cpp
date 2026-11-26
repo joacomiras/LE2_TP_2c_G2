@@ -13,7 +13,7 @@ const char* password = "itisjtsmg";
 AsyncWebServer server(80);
 
 String fondo_s="lightgrey", txt_acc_s="XXXX", tiempo_s="XXs", refresh="";
-int leds[3]={1,2,3};
+int leds[3]={32,33,25};
 bool alarma=false, led_prendido=false;
 int t_act=0,t_ant=0,t_delay=500;
 int t=10+1;
@@ -28,10 +28,10 @@ const char pagina_template[] PROGMEM= R"rawliteral(
   body{
     background-color: lightgrey;
     text-align: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     }
     .titulo{
     font-size: 36px;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     text-align: center;
     padding-top: 36px;
     }      
@@ -53,6 +53,13 @@ const char pagina_template[] PROGMEM= R"rawliteral(
     background-color: orange;
     }
     .estado{
+    display: inline-block;
+      padding: 30px;
+      border: 2px solid black;
+      font-size: 32px;
+      margin: 30px;
+      min-width: 350px;
+      border-radius: 12px;
       background-color: __FONDO_DIV__;
     }
     </style>
@@ -81,6 +88,7 @@ const char pagina_template[] PROGMEM= R"rawliteral(
     <html>)rawliteral";
 
 void setup (){
+    for(int i=0;i<3;i++) pinMode(leds[i],OUTPUT);
     Serial.begin(115200);
     Serial.print("Conectando a ");
     Serial.println(ssid);
@@ -101,7 +109,7 @@ void setup (){
     Serial.println("\nWiFi conectado!");
     Serial.print("Dirección IP: http://");
     Serial.println(WiFi.localIP());
-    for(int i=0;i<3;i++) pinMode(leds[i],OUTPUT);
+    
     server.on("/", HTTP_GET, [](AsyncWebServerRequest *request) {
         String pagina=pagina_template;
         if(txt_acc_s=="HABILITAR"){
@@ -110,6 +118,8 @@ void setup (){
             if(t==0){
                 txt_acc_s="CERRADO";
                 refresh="";
+                tiempo_s="XXs";
+                fondo_s="red";
             }
         }
         pagina.replace("__FONDO_DIV__", fondo_s);
@@ -149,7 +159,7 @@ void setup (){
         refresh="";
         request->redirect("/");
     });
-
+    server.begin();
 }
 
 void loop(){
